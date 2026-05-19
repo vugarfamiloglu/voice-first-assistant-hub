@@ -1,0 +1,88 @@
+{
+  "_description": "Examples of how Claude responds to user voice input. Inputs are final transcripts; outputs are the tool_use blocks Claude emits before producing its final spoken text.",
+
+  "examples": [
+    {
+      "user_said": "What's the weather like in Baku today?",
+      "claude_decision": "Calls get_weather",
+      "tool_use": {
+        "name": "get_weather",
+        "input": { "location": "Baku" }
+      },
+      "tool_result": {
+        "location": "Baku, Azerbaijan",
+        "current": {
+          "temperature_c": 18.4,
+          "description": "partly cloudy",
+          "humidity": 62,
+          "wind_kmh": 14.3
+        },
+        "forecast": [
+          { "date": "2026-05-19", "description": "partly cloudy", "high": 21.5, "low": 14.2 },
+          { "date": "2026-05-20", "description": "light rain", "high": 19.0, "low": 13.8 },
+          { "date": "2026-05-21", "description": "clear sky", "high": 23.0, "low": 14.5 }
+        ]
+      },
+      "claude_spoken_response": "It's eighteen degrees in Baku right now, partly cloudy. Tomorrow brings a bit of light rain — high of nineteen — and Wednesday clears up to twenty-three."
+    },
+
+    {
+      "user_said": "Remind me to call Tural at three pm tomorrow.",
+      "claude_decision": "Calls set_reminder with parsed due time",
+      "tool_use": {
+        "name": "set_reminder",
+        "input": {
+          "text": "Call Tural",
+          "due_at": "2026-05-20 15:00"
+        }
+      },
+      "tool_result": {
+        "ok": true,
+        "id": 17,
+        "text": "Call Tural",
+        "due_at": "2026-05-20 15:00"
+      },
+      "claude_spoken_response": "Saved. I'll remind you to call Tural at three tomorrow."
+    },
+
+    {
+      "user_said": "Save a note that the new auth flow uses HMAC-signed JWTs that expire in fifteen minutes.",
+      "claude_decision": "Calls save_note",
+      "tool_use": {
+        "name": "save_note",
+        "input": {
+          "content": "The new auth flow uses HMAC-signed JWTs that expire in 15 minutes.",
+          "tags": ["auth", "jwt", "security"]
+        }
+      },
+      "tool_result": {
+        "ok": true,
+        "id": 8,
+        "content": "The new auth flow uses HMAC-signed JWTs that expire in 15 minutes.",
+        "tags": ["auth", "jwt", "security"]
+      },
+      "claude_spoken_response": "Got it, saved."
+    },
+
+    {
+      "user_said": "What did I say about authentication?",
+      "claude_decision": "Calls recall_note",
+      "tool_use": {
+        "name": "recall_note",
+        "input": { "query": "authentication" }
+      },
+      "tool_result": {
+        "count": 1,
+        "notes": [
+          {
+            "id": 8,
+            "content": "The new auth flow uses HMAC-signed JWTs that expire in 15 minutes.",
+            "tags": ["auth", "jwt", "security"],
+            "created_at": "2026-05-19 15:24:01"
+          }
+        ]
+      },
+      "claude_spoken_response": "You saved one note: the new auth flow uses HMAC-signed JWTs that expire in fifteen minutes."
+    }
+  ]
+}
